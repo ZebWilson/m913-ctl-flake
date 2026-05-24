@@ -28,7 +28,9 @@ Add the flake to your `flake.nix` inputs and import the module into your system 
   };
 
   outputs = { self, nixpkgs, m913-ctl, ... }: {
+    # change `yourhostname` to your actual hostname
     nixosConfigurations."your-hostname" = nixpkgs.lib.nixosSystem {
+    # change to your system
       system = "x86_64-linux";
       modules = [
         ./configuration.nix
