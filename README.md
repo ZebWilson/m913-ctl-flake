@@ -8,12 +8,17 @@ This repository provides a Nix flake for [m913-ctl](https://github.com/Qehbr/m91
 
 You can run the package directly without installing it. However, because `nix run` is ephemeral and cannot install the required system-level udev rules, you **must** run it with `sudo` so the program has the temporary permissions needed to communicate with the USB mouse.
 
-Personal Note: Since the mouse has 2 profiles, use the temporary version with a config file method. After setting both profiles, you won't be touching the mouse settings. 
-Unless, of course, you're having multiple custom profiles in which case, based on application being used, you launch a profile loader.
+Any runtime parameters or flags for `m913-ctl` can be forwarded after `--`:
 
 ```bash
-sudo nix run github:ZebWilson/m913-ctl-flake
+# View help and available parameters
+sudo nix run github:ZebWilson/m913-ctl-flake -- --help
+
+# Apply a configuration file (e.g. INI config)
+sudo nix run github:ZebWilson/m913-ctl-flake -- --config /path/to/m913_config.ini
 ```
+
+> **Note:** Because the mouse stores profiles directly in its onboard memory, you can use this one-shot execution method with your `.ini` config file to program your profiles. Once applied, your settings persist on the hardware without needing any background daemon.
 
 ### 2. Permanent Installation (NixOS Flakes)
 
