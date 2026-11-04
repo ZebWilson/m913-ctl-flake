@@ -49,4 +49,4 @@ Add the flake to your `flake.nix` inputs and import the module into your system 
 
 ## Security Note: Udev Rules
 
-Instead of using the overly permissive `MODE="0666"` (which grants read/write access to *every* user and background service on the system), this flake's udev rules use `TAG+="uaccess"`. This is the modern, secure standard in Linux—it dynamically and securely grants access only to the human user who is currently physically logged into the local seat/console.
+Instead of using `MODE="0666"`, this flake's udev rules use `TAG+="uaccess"`, which grants access only to the human user who is currently physically logged into the local seat/console.
